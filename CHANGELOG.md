@@ -12,6 +12,7 @@ All notable changes to ALICE-Cache will be documented in this file.
 - CI: `python` job (runner の python3 で `pyo3` の clippy と上の試験、numpy は venv に入れる) これまで `pyo3` feature は CI で build されていなかった
 
 ### Changed
+- CI: 公開文の検査 (`scripts/public_text.sh` / `.github/workflows/public-text.yml` / `scripts/test_public_text.py`) を ALICE-Audit の版にそろえ、検査器の pin を ALICE-Law a5824065 に上げた 枝の最初の push はその push が新しく公開する commit だけを読む
 - CI (共有の写し): `scripts/entropy_guard.py` と試験、`scripts/id_move_check.py` と試験を ALICE-Law の表が移行先とする ALICE-Analytics の bytes にした (entropy_guard の許可は repo ごとの `scripts/entropy_guard.toml`、この repo は許可 0 件なので file を置かない)
 - Cargo.lock を追跡する (git の branch で引く `alice-crypto` の commit を lock が決めるため、package integrity は lock の commit で patch する) CI の試験は `--locked`
 - CI (package integrity): 自前の `cargo package` + 展開 build を、共有の `scripts/package_integrity.py` (git の branch で引く依存を lock の commit で patch して隔離 build) に替えた import 先の `alice_siblings_check.py` / `id_move_check.py` / `release_baseline.py` と各試験、`.github/actions/alice-siblings/action.yml` も同じ bytes で持つ clippy (pedantic) を feature `crypto` でも走らせ、`crypto_bridge` の 3 関数に `# Errors` を書いた `deny.toml` の `allow-git` に ALICE-Crypto を足した
