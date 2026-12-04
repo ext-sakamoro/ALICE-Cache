@@ -26,11 +26,6 @@ version = 2
 unmaintained = "all"
 unused-ignored-advisory = "deny"
 yanked = "deny"
-ignore = [
-    # pyo3 0.27.2 CVE (python feature 有効時のみ、0.29 移行で解消 pending)
-    "RUSTSEC-2026-0176",  # nth/nth_back out-of-bounds read
-    "RUSTSEC-2026-0177",  # PyCFunction::new_closure Sync 欠落
-]
 
 # ---------------------------------------------------------------------------
 # Licenses (allow-list 方式)

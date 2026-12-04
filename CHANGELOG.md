@@ -4,6 +4,9 @@ All notable changes to ALICE-Cache will be documented in this file.
 
 ## [Unreleased]
 
+### Security
+- pyo3 と numpy を 0.27 から 0.29 に上げた (python feature): RUSTSEC-2026-0176 (`nth` / `nth_back` の範囲外読み出し) と RUSTSEC-2026-0177 (`PyCFunction::new_closure` の Sync 欠落) は 0.29.0 で直っている deny.toml の 2 件の ignore を外した
+
 ### Fixed
 - Python の `AliceCache` を作ると未定義動作だった: `AliceCache` は 64 byte 境界の統計 counter (`PaddedAtomicU64`、`#[repr(C, align(64))]`) を持ち、それを値で持つ pyclass の中身は CPython が確保する 16 byte 境界を超えていた (debug build は pyo3 が misaligned pointer で止まり、release は黙ってずれた address で動く) binding は `Box<AliceCache>` で持つ core の型は変えない `src/python.rs` の pyclass 3 型に `align_of <= 16` の compile 時 assert
 
