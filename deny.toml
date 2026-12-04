@@ -10,7 +10,7 @@
 # paste / ttf-parser unmaintained ignore
 
 [graph]
-all-features = false
+all-features = true
 no-default-features = false
 
 [output]
@@ -23,12 +23,10 @@ feature-depth = 1
 db-path = "~/.cargo/advisory-db"
 db-urls = ["https://github.com/rustsec/advisory-db"]
 version = 2
+unmaintained = "all"
+unused-ignored-advisory = "deny"
 yanked = "deny"
 ignore = [
-    # paste 1.0.15 unmaintained (pyo3-macros transitive)
-    "RUSTSEC-2024-0436",
-    # ttf-parser unmaintained (RUSTSEC-2026-0192、egui / font transitive)
-    "RUSTSEC-2026-0192",
     # pyo3 0.27.2 CVE (python feature 有効時のみ、0.29 移行で解消 pending)
     "RUSTSEC-2026-0176",  # nth/nth_back out-of-bounds read
     "RUSTSEC-2026-0177",  # PyCFunction::new_closure Sync 欠落
