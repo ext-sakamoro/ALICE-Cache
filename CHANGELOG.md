@@ -5,6 +5,7 @@ All notable changes to ALICE-Cache will be documented in this file.
 ## [Unreleased]
 
 ### Security
+- serde_json を 1.0.157 へ (RUSTSEC-2026-0649 / RUSTSEC-2026-0650、Cargo.lock 1 個、他の依存は動かしていない)
 - pyo3 と numpy を 0.27 から 0.29 に上げた (python feature): RUSTSEC-2026-0176 (`nth` / `nth_back` の範囲外読み出し) と RUSTSEC-2026-0177 (`PyCFunction::new_closure` の Sync 欠落) は 0.29.0 で直っている deny.toml の 2 件の ignore を外した
 
 ### Fixed
